@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR Kessar</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#fff;
+color:#111;
+}
+
+.hero{
+text-align:center;
+padding:40px;
+}
+
+.hero img{
+width:150px;
+border-radius:50%;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:10px;
+padding:20px;
+}
+
+.card{
+border:1px solid #ddd;
+padding:20px;
+cursor:pointer;
+text-align:center;
+}
+
+.page{
+display:none;
+padding:20px;
+}
+
+.page.active{
+display:block;
+}
+
+.swiper{
+width:100%;
+height:400px;
+}
+
+.swiper img,
+.swiper video{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+button{
+padding:10px 20px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div id="home">
+
+<div class="hero">
+
+<img src="https://raw.githubusercontent.com/alaamnst-collab/-/main/Whisk_3b510798b685b0fb318464b4f38ca67adr.png">
+
+<h1>MR Kessar</h1>
+
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="openPage('video')">🎬 Video</div>
+<div class="card" onclick="openPage('pages')">🌐 Pages</div>
+<div class="card" onclick="openPage('store')">🛒 Store</div>
+<div class="card" onclick="openPage('app')">📱 App</div>
+<div class="card" onclick="openPage('automation')">🤖 Automation</div>
+
+</div>
+
+</div>
+
+
+
+<div class="page" id="video"></div>
+<div class="page" id="pages"></div>
+<div class="page" id="store"></div>
+<div class="page" id="app"></div>
+<div class="page" id="automation"></div>
+
+
+
+<script>
+
+
+const pagesData = {
+
+video:{
+price:"99$",
+images:[],
+videos:[
+"https://raw.githubusercontent.com/alaamnst-collab/Vid/main/lv_0_20260313014600.mp4"
+]
+},
+
+pages:{
+price:"199$",
+images:[
+"https://raw.githubusercontent.com/alaamnst-collab/Mawki3-wib/main/2.%2020260310_165821_112.jpeg",
+"https://raw.githubusercontent.com/alaamnst-collab/Mawki3-wib/main/3.%2020260310_165821_162.jpeg",
+"https://raw.githubusercontent.com/alaamnst-collab/Mawki3-wib/main/5.%2020260310_165841_165.jpeg"
+],
+videos:[]
+},
+
+store:{
+price:"399$",
+images:[
+"https://raw.githubusercontent.com/alaamnst-collab/Matjar/main/Whisk_1f592b2520f8dd582a644b4370569e97dr.jpeg",
+"https://raw.githubusercontent.com/alaamnst-collab/Matjar/main/Whisk_4a59c1a8d42d26b9da641b123d245222dr.jpeg"
+],
+videos:[]
+},
+
+app:{
+price:"499$",
+images:[
+"https://raw.githubusercontent.com/alaamnst-collab/Tatbik/main/Picsart_26-03-10_16-40-27-629.jpg",
+"https://raw.githubusercontent.com/alaamnst-collab/Tatbik/main/Picsart_26-03-10_16-42-11-294.jpg"
+],
+videos:[]
+},
+
+automation:{
+price:"199$",
+images:[
+"https://raw.githubusercontent.com/alaamnst-collab/Aouta/main/Whisk_074eecaebaf18388feb45168982b6dc2dr.jpeg",
+"https://raw.githubusercontent.com/alaamnst-collab/Aouta/main/Whisk_5d5c4056a088fc18e584d533a5adc2bedr.jpeg"
+],
+videos:[]
+}
+
+};
+
+
+
+function openPage(name){
+
+document.getElementById("home").style.display="none"
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+
+const el=document.getElementById(name)
+
+const data=pagesData[name]
+
+let slides=""
+
+data.images.forEach(src=>{
+slides+=`<div class="swiper-slide"><img src="${src}"></div>`
+})
+
+data.videos.forEach(src=>{
+slides+=`<div class="swiper-slide"><video controls src="${src}"></video></div>`
+})
+
+
+el.innerHTML=`
+
+<button onclick="goHome()">Back</button>
+
+<h2>Price ${data.price}</h2>
+
+<div class="swiper mySwiper">
+
+<div class="swiper-wrapper">
+
+${slides}
+
+</div>
+
+<div class="swiper-button-next"></div>
+<div class="swiper-button-prev"></div>
+
+</div>
+
+`
+
+el.classList.add("active")
+
+setTimeout(()=>{
+new Swiper(".mySwiper",{
+navigation:{
+nextEl:".swiper-button-next",
+prevEl:".swiper-button-prev"
+}
+})
+},100)
+
+}
+
+
+
+function goHome(){
+
+document.getElementById("home").style.display="block"
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"))
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
